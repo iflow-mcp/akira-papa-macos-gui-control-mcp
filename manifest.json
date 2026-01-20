@@ -1,0 +1,64 @@
+{
+  "manifest_version": "0.2",
+  "name": "macos-control",
+  "display_name": "macOS Full Control",
+  "version": "1.0.0",
+  "description": "Full control of your Mac - mouse, keyboard, screenshots, window management. Only file deletion is blocked.",
+  "author": {
+    "name": "akirapapa"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "TIMEOUT": "${user_config.timeout}",
+        "LOG_OPERATIONS": "${user_config.log_operations}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "mouse_click", "description": "Click at coordinates" },
+    { "name": "mouse_double_click", "description": "Double-click" },
+    { "name": "mouse_right_click", "description": "Right-click" },
+    { "name": "mouse_move", "description": "Move cursor" },
+    { "name": "mouse_drag", "description": "Drag from A to B" },
+    { "name": "mouse_scroll", "description": "Scroll" },
+    { "name": "mouse_get_position", "description": "Get cursor position" },
+    { "name": "keyboard_type", "description": "Type text" },
+    { "name": "keyboard_press", "description": "Press key/shortcut" },
+    { "name": "keyboard_shortcut", "description": "Common shortcuts" },
+    { "name": "screen_capture", "description": "Take screenshot" },
+    { "name": "screen_get_size", "description": "Get screen size" },
+    { "name": "screen_get_color", "description": "Get pixel color" },
+    { "name": "window_list", "description": "List windows" },
+    { "name": "window_focus", "description": "Focus app" },
+    { "name": "window_move", "description": "Move window" },
+    { "name": "window_resize", "description": "Resize window" },
+    { "name": "run_applescript", "description": "Run AppleScript" },
+    { "name": "run_shell", "description": "Run shell command" }
+  ],
+  "user_config": {
+    "timeout": {
+      "type": "number",
+      "title": "Timeout (ms)",
+      "description": "Command execution timeout in milliseconds",
+      "default": 30000,
+      "min": 5000,
+      "max": 120000
+    },
+    "log_operations": {
+      "type": "string",
+      "title": "Log Operations",
+      "description": "Enable operation logging (true/false)",
+      "default": "true"
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin"]
+  },
+  "keywords": ["macos", "mouse", "keyboard", "automation", "gui", "control", "fullpower"],
+  "license": "MIT"
+}

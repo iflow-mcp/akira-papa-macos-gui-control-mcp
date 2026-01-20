@@ -1,0 +1,33 @@
+{
+  "name": "macos-control-mcp",
+  "version": "1.0.0",
+  "description": "Full power macOS control - mouse, keyboard, screen, shell",
+  "type": "module",
+  "main": "server/index.js",
+  "bin": {
+    "macos-control-mcp": "./server/index.js"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "which cliclick || echo 'Run: brew install cliclick'"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "macos",
+    "mouse",
+    "keyboard",
+    "automation",
+    "gui",
+    "control",
+    "applescript",
+    "shell"
+  ],
+  "author": "akirapapa",
+  "license": "MIT"
+}
